@@ -12,6 +12,14 @@ const cards = [
   },
   {
     id: 2,
+    title: "Product Management",
+    description: "Manage all your products and services.",
+    url: "/ProductManagement",
+    color: "#D8BFD8",
+    permission: "appusers.HotelManagement",
+  },
+  {
+    id: 3,
     title: "Reservation Bot",
     description: "Upload all reservation in one click",
     url: "/ReservationBot",
@@ -19,7 +27,7 @@ const cards = [
     permission: "appusers.reservation_bot",
   },
   {
-    id: 3,
+    id: 4,
     title: "Accounting",
     description: "Accounting system",
     url: "/Accounting",
@@ -27,7 +35,7 @@ const cards = [
     permission: "appusers.Accounting",
   },
   {
-    id: 4,
+    id: 5,
     title: "Flight Management",
     description: "Get all your flight details.",
     url: "/FlightManagement",
@@ -43,7 +51,7 @@ function Home() {
   const userPermissions = user?.user_access?.permissions || [];
 
   const allowedCards = cards.filter((card) =>
-    userPermissions.includes(card.permission)
+    userPermissions.includes(card.permission),
   );
 
   return (
