@@ -16,6 +16,13 @@ const LoginPage = () => {
   const navigate = useNavigate();
   const toast = useRef(null);
   const [loading, setLoading] = useState(false);
+
+  const handleKeyPress = (event) => {
+    if (event.key === "Enter" && !loading) {
+      handleLogin();
+    }
+  };
+
   const handleLogin = async () => {
     if (!username || !password) {
       showToast(
@@ -160,6 +167,7 @@ const LoginPage = () => {
               margin="normal"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
+              onKeyPress={handleKeyPress}
               sx={{
                 "& .MuiOutlinedInput-root": {
                   borderRadius: "12px",
