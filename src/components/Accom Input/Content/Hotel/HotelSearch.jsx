@@ -83,35 +83,13 @@ const HotelSearch = () => {
     setCreateDialogOpen(false);
   };
 
-  const handleWebToggle = async (hotelId, currentStatus) => {
-    try {
-      const response = await axiosInstance.put(
-        `accom/internal/Hotel/${hotelId}/web-status`,
-        {
-          IsWeb: !currentStatus,
-        },
-      );
-
-      if (response.status === 200) {
-        // Update the local state to reflect the change
-        setHotels((prevHotels) =>
-          prevHotels.map((hotel) =>
-            hotel.HotelId === hotelId
-              ? { ...hotel, IsWeb: !currentStatus }
-              : hotel,
-          ),
-        );
-        showToast(
-          toast,
-          "success",
-          "Success",
-          "Web status updated successfully",
-        );
-      }
-    } catch (error) {
-      console.error("Error updating web status: ", error);
-      showToast(toast, "error", "Error", "Failed to update web status");
-    }
+  const handleWebToggle = (hotelId, currentStatus) => {
+    // Update the local state to reflect the change
+    setHotels((prevHotels) =>
+      prevHotels.map((hotel) =>
+        hotel.HotelId === hotelId ? { ...hotel, IsWeb: !currentStatus } : hotel,
+      ),
+    );
   };
 
   return (
