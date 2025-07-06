@@ -177,9 +177,9 @@ const LoginPage = () => {
                 backgroundColor: colors.mtco2,
               }}
               onClick={handleLogin}
-              loading={loading}
+              disabled={loading}
             >
-              Login
+              {loading ? "Logging in..." : "Login"}
             </Button>
           </Box>
         </Box>
