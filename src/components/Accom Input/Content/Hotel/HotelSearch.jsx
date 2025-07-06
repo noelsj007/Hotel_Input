@@ -21,7 +21,7 @@ const HotelSearch = () => {
   const navigate = useNavigate();
   const user = JSON.parse(localStorage.getItem("user"));
   const hasHotelAdminPermission = user?.user_access?.permissions?.includes(
-    "appusers.HotelManagementAdmin"
+    "appusers.HotelManagementAdmin",
   );
 
   const [hotels, setHotels] = useState([]);
@@ -34,7 +34,7 @@ const HotelSearch = () => {
 
   const fetchHotels = async () => {
     try {
-      const response = await axiosInstance.get("accom/Hotel");
+      const response = await axiosInstance.get("accom/internal/Hotel");
       if (response.status === 200) {
         setHotels(response.data.hotels || []);
       }
@@ -52,7 +52,7 @@ const HotelSearch = () => {
   }, []);
 
   const filteredHotels = hotels.filter((hotel) =>
-    hotel.HotelName.toLowerCase().includes(filterText.toLowerCase())
+    hotel.HotelName.toLowerCase().includes(filterText.toLowerCase()),
   );
 
   const handleActionClick = (action, hotel = []) => {
