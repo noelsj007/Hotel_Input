@@ -37,7 +37,7 @@ const LoginPage = () => {
     try {
       setLoading(true);
       const response = await axiosInstance.post(
-        "users/login_mtco",
+        "users/internal/login_mtco",
         {},
         {
           headers: {
