@@ -3,7 +3,14 @@ import axiosInstance from "../../../../AuthMidleware";
 import { useNavigate } from "react-router-dom";
 import { showToast } from "../../../../Helper";
 
-import { Box, Typography, Rating, Button, IconButton } from "@mui/material";
+import {
+  Box,
+  Typography,
+  Rating,
+  Button,
+  IconButton,
+  Switch,
+} from "@mui/material";
 import { DataTable } from "primereact/datatable";
 import { Column } from "primereact/column";
 import { InputText } from "primereact/inputtext";
@@ -74,6 +81,37 @@ const HotelSearch = () => {
   const handleHotelCreated = () => {
     fetchHotels();
     setCreateDialogOpen(false);
+  };
+
+  const handleWebToggle = async (hotelId, currentStatus) => {
+    try {
+      const response = await axiosInstance.put(
+        `accom/internal/Hotel/${hotelId}/web-status`,
+        {
+          IsWeb: !currentStatus,
+        },
+      );
+
+      if (response.status === 200) {
+        // Update the local state to reflect the change
+        setHotels((prevHotels) =>
+          prevHotels.map((hotel) =>
+            hotel.HotelId === hotelId
+              ? { ...hotel, IsWeb: !currentStatus }
+              : hotel,
+          ),
+        );
+        showToast(
+          toast,
+          "success",
+          "Success",
+          "Web status updated successfully",
+        );
+      }
+    } catch (error) {
+      console.error("Error updating web status: ", error);
+      showToast(toast, "error", "Error", "Failed to update web status");
+    }
   };
 
   return (
@@ -164,7 +202,14 @@ const HotelSearch = () => {
           header="Web"
           style={{ width: "10%" }}
           sortable
-          body={(rowData) => <span>{rowData.IsWeb ? "Web" : "Not Web"}</span>}
+          body={(rowData) => (
+            <Switch
+              checked={rowData.IsWeb || false}
+              onChange={() => handleWebToggle(rowData.HotelId, rowData.IsWeb)}
+              color="primary"
+              size="small"
+            />
+          )}
         />
         <Column
           header=""
