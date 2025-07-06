@@ -1,7 +1,14 @@
 import axios from "axios";
 import { handleLogout } from "./Helper";
 
-const axiosInstance = axios.create();
+// Configure base URL - you should set this to your actual API endpoint
+const API_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL || "https://your-api-endpoint.com/api/";
+
+const axiosInstance = axios.create({
+  baseURL: API_BASE_URL,
+  timeout: 10000,
+});
 
 axiosInstance.interceptors.request.use(
   (config) => {
@@ -11,7 +18,7 @@ axiosInstance.interceptors.request.use(
     }
     return config;
   },
-  (error) => Promise.reject(error)
+  (error) => Promise.reject(error),
 );
 
 export const setupInterceptors = (navigate) => {
@@ -22,7 +29,7 @@ export const setupInterceptors = (navigate) => {
         handleLogout(navigate);
       }
       return Promise.reject(error);
-    }
+    },
   );
 };
 

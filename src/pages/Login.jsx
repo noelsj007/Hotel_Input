@@ -1,6 +1,6 @@
 import { useState, useRef } from "react";
-import axios from "axios";
 import { useNavigate } from "react-router-dom";
+import axiosInstance from "../AuthMidleware";
 
 import { Box, TextField, Button, Typography } from "@mui/material";
 import { Toast } from "primereact/toast";
@@ -17,20 +17,41 @@ const LoginPage = () => {
   const toast = useRef(null);
   const [loading, setLoading] = useState(false);
   const handleLogin = async () => {
+    if (!username || !password) {
+      showToast(
+        toast,
+        "error",
+        "Validation Error",
+        "Please enter both username and password.",
+      );
+      return;
+    }
+
     try {
       setLoading(true);
-      const response = await axios.post(
+      const response = await axiosInstance.post(
         "users/login_mtco",
         {},
         {
           headers: {
             Authorization: `Basic ${token}`,
           },
-        }
+        },
       );
+
       if (response.status === 200) {
         const accessToken = response.headers["access-token"];
         const user = response.data;
+
+        if (!accessToken) {
+          showToast(
+            toast,
+            "error",
+            "Login failed",
+            "Invalid server response. Please contact administrator.",
+          );
+          return;
+        }
 
         localStorage.setItem("accessToken", accessToken);
         localStorage.setItem("user", JSON.stringify(user));
@@ -43,17 +64,43 @@ const LoginPage = () => {
           toast,
           "error",
           "Login failed",
-          "Please check your credentials and try again."
+          "Please check your credentials and try again.",
         );
       }
     } catch (error) {
       console.error("Login failed", error);
-      showToast(
-        toast,
-        "error",
-        "Login failed",
-        "Please check your credentials and try again."
-      );
+
+      let errorMessage = "Please check your credentials and try again.";
+
+      if (error.response) {
+        // Server responded with error status
+        switch (error.response.status) {
+          case 401:
+            errorMessage = "Invalid username or password.";
+            break;
+          case 403:
+            errorMessage = "Access forbidden. Please contact administrator.";
+            break;
+          case 500:
+            errorMessage =
+              "Server error. Please try again later or contact administrator.";
+            break;
+          case 503:
+            errorMessage = "Service unavailable. Please try again later.";
+            break;
+          default:
+            errorMessage = `Server error (${error.response.status}). Please try again later.`;
+        }
+      } else if (error.request) {
+        // Request made but no response received
+        errorMessage =
+          "Cannot connect to server. Please check your internet connection.";
+      } else if (error.code === "ECONNABORTED") {
+        // Request timeout
+        errorMessage = "Request timeout. Please try again.";
+      }
+
+      showToast(toast, "error", "Login failed", errorMessage);
     } finally {
       setLoading(false);
     }
