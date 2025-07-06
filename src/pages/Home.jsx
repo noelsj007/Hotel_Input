@@ -20,6 +20,14 @@ const cards = [
   },
   {
     id: 3,
+    title: "Tour Planning",
+    description: "Plan and organize tour packages and itineraries.",
+    url: "/TourPlanning",
+    color: "#FFB6C1",
+    permission: "appusers.HotelManagement",
+  },
+  {
+    id: 4,
     title: "Reservation Bot",
     description: "Upload all reservation in one click",
     url: "/ReservationBot",
@@ -27,7 +35,7 @@ const cards = [
     permission: "appusers.reservation_bot",
   },
   {
-    id: 4,
+    id: 5,
     title: "Accounting",
     description: "Accounting system",
     url: "/Accounting",
@@ -35,7 +43,7 @@ const cards = [
     permission: "appusers.Accounting",
   },
   {
-    id: 5,
+    id: 6,
     title: "Flight Management",
     description: "Get all your flight details.",
     url: "/FlightManagement",
